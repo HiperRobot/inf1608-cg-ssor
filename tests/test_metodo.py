@@ -1,17 +1,15 @@
-"""Testes do CG e do SSOR (etapas 3 e 4).
-
-Ficam desativados até a implementação. Quem implementar remove o skip correspondente.
-"""
+"""Testes do CG e do SSOR (etapas 3 e 4)."""
 
 import numpy as np
 import pytest
 
 from src.gradientes_conjugados import gradientes_conjugados
 from src.matriz_esparsa import construir_matriz, lado_direito, solucao_exata
-from src.precondicionador import aplicar_ssor, posicoes_diagonal
-
-AGUARDANDO_CG = pytest.mark.skip(reason="etapa 3 (CG) ainda não implementada")
-AGUARDANDO_SSOR = pytest.mark.skip(reason="etapa 4 (SSOR) ainda não implementada")
+from src.precondicionador import (
+    aplicar_ssor,
+    criar_precondicionador_ssor,
+    posicoes_diagonal,
+)
 
 
 def ssor_denso(A, w):
@@ -21,7 +19,6 @@ def ssor_denso(A, w):
     return (D + w * L) @ np.linalg.inv(D) @ (D + w * U)
 
 
-@AGUARDANDO_SSOR
 @pytest.mark.parametrize("w", [1.0, 1.5, 2.0])
 def test_ssor_igual_a_resolver_M_denso(w):
     n = 60
@@ -31,7 +28,6 @@ def test_ssor_igual_a_resolver_M_denso(w):
     assert np.allclose(z, np.linalg.solve(ssor_denso(A.para_densa(), w), r))
 
 
-@AGUARDANDO_CG
 def test_cg_sem_precondicionador_converge_para_um():
     A = construir_matriz(100)
     res = gradientes_conjugados(A, lado_direito(A))
@@ -39,7 +35,6 @@ def test_cg_sem_precondicionador_converge_para_um():
     assert np.allclose(res.x, solucao_exata(100), atol=1e-6)
 
 
-@AGUARDANDO_CG
 def test_historico_comeca_em_k0_e_tem_uma_entrada_por_iteracao():
     n = 100
     A = construir_matriz(n)
@@ -50,8 +45,6 @@ def test_historico_comeca_em_k0_e_tem_uma_entrada_por_iteracao():
     assert res.norma_erro[0] == pytest.approx(np.sqrt(n))
 
 
-@AGUARDANDO_SSOR
-@AGUARDANDO_CG
 @pytest.mark.parametrize("w", [1.0, 1.5, 2.0])
 def test_cg_com_ssor_converge_e_usa_menos_iteracoes(w):
     n = 1000
@@ -63,3 +56,26 @@ def test_cg_com_ssor_converge_e_usa_menos_iteracoes(w):
     assert com.convergiu
     assert np.allclose(com.x, solucao_exata(n), atol=1e-6)
     assert com.iteracoes <= sem.iteracoes
+
+
+def test_precondicionador_pronto_igual_a_aplicar_ssor():
+    n = 200
+    A = construir_matriz(n)
+    r = np.random.default_rng(2).standard_normal(n)
+    M = criar_precondicionador_ssor(A, 1.3)
+    assert np.allclose(M(r), aplicar_ssor(A, posicoes_diagonal(A), 1.3, r))
+    assert np.allclose(M(r), M(r))  # sem estado residual entre chamadas
+
+
+def test_historico_ssor_resíduo_e_erro_decrescem_no_fim():
+    n = 1000
+    A = construir_matriz(n)
+    b, xe = lado_direito(A), solucao_exata(n)
+    res = gradientes_conjugados(
+        A, b, precondicionador=criar_precondicionador_ssor(A, 1.0),
+        registrar_historico=True, x_exato=xe,
+    )
+    assert res.convergiu
+    assert res.norma_residuo[-1] / np.linalg.norm(b) < 1e-7  # resíduo verdadeiro ~ tolerância
+    # Cota do erro: ‖e‖ ≤ ‖r‖ / λ_min(A); para esta matriz λ_min ≈ 0.737 (independe de n).
+    assert res.norma_erro[-1] <= res.norma_residuo[-1] / 0.7

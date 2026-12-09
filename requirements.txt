@@ -2,3 +2,4 @@ numpy>=2.0
 matplotlib>=3.8
 numba>=0.60
 pytest>=8.0
+scipy>=1.11  # só para src/analise_espectral.py

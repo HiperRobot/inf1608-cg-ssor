@@ -27,6 +27,18 @@ A divisão de tarefas e o status estão em [docs/divisao-tarefas.md](docs/divisa
 4. **Relatório** (`docs/relatorio.md`, exportado para PDF no final): metodologia, resultados e as
    três análises pedidas (pré-condicionamento, custo computacional e memória).
 
+## Principais resultados
+
+| n = 100 000 | iterações | tempo |
+|---|---:|---:|
+| CG sem pré-condicionador | 1139 | 3,65 s |
+| CG + SSOR, w = 1.0 (melhor) | 2 | 15 ms |
+| CG + SSOR, w = 2.0 | 6 | 45 ms |
+
+- w = 1.0 é o melhor para todos os n; o sobre-relaxamento aumenta κ(M⁻¹A) de 1,23 para 2,86.
+- Custo por iteração O(n); custo total O(n) com SSOR e O(n^1,5) sem pré-condicionador.
+- Memória: 7,6 MB (CSR) contra 80 GB (densa) em n = 100 000.
+
 ## Como rodar
 
 Requer Python 3.11+.
@@ -38,7 +50,8 @@ pip install -r requirements.txt
 
 pytest                          # testes de validação
 python -m src.experimentos      # roda todas as configurações -> resultados/
-python -m src.graficos          # gera os gráficos a partir de resultados/ -> graficos/
+python -m src.graficos          # gera os gráficos e tabelas a partir de resultados/ -> graficos/
+python -m src.analise_espectral # espectro de M⁻¹A por w (explica o efeito de w) -> resultados/espectro.csv
 ```
 
 `numba` é opcional, mas recomendado: sem ele o código roda em Python puro e
@@ -56,6 +69,7 @@ python -m src.graficos          # gera os gráficos a partir de resultados/ -> g
 │   ├── precondicionador.py       # aplicação de M⁻¹ (SSOR) via resoluções triangulares
 │   ├── gradientes_conjugados.py  # CG pré-condicionado com registro do histórico
 │   ├── experimentos.py           # grade n × w, cronometragem e escrita dos CSVs
+│   ├── analise_espectral.py      # κ(M⁻¹A) e agrupamento de autovalores por w (n pequeno)
 │   └── graficos.py               # gráficos de convergência e tabelas
 ├── tests/                        # validação de cada etapa (rodar com pytest)
 ├── resultados/                   # CSVs gerados pelos experimentos

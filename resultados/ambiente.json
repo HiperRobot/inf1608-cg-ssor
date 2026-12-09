@@ -1,0 +1,16 @@
+{
+  "so": "Windows-11-10.0.26100-SP0",
+  "processador": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "nucleos_logicos": 8,
+  "ram_total_bytes": 16760946688,
+  "python": "3.14.3",
+  "numpy": "2.5.4",
+  "numba": "0.68.1",
+  "numba_ativo": true,
+  "matplotlib": "3.11.2",
+  "tolerancia": 1e-08,
+  "max_iteracoes": 10000,
+  "criterio_parada": "||r_k||_2 / ||b||_2 < tolerancia (r_k da recorrência do CG)",
+  "repeticoes_min": 7,
+  "tempo_minimo_s": 1.0
+}

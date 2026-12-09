@@ -89,3 +89,15 @@ pré-condicionamento, que é a primeira pergunta do relatório.
 - Esparsa (CSR): `8·nnz + 4·nnz + 4·(n+1)` bytes, mais o cabeçalho dos arrays NumPy (constante).
 - Máquina de referência: ~15,6 GB de RAM. Limite físico da densa: `8n² ≤ 15,6e9` → n ≈ 44 000.
   Na prática é menor, por causa do SO e dos vetores do CG. Reavaliar com a máquina usada nos experimentos finais.
+
+## 9. O critério de parada controla o resíduo, não o erro
+
+‖eₖ‖₂ ≤ ‖rₖ‖₂ / λ_min(A), com λ_min ≈ 0,737 para todo n. Como ‖b‖₂ cresce como n^1,5
+(≈ 1,8·10⁷ em n = 100000), a tolerância relativa 10⁻⁸ aceita erro de até ~0,25 em n = 100000.
+Observado: 3·10⁻² (SSOR w = 1, 2 iterações). Mantivemos o critério, porque o enunciado pede o mesmo critério
+em todas as comparações, e discutimos o efeito no relatório (§5.1).
+
+## 10. Cronometragem
+
+Mediana de pelo menos 7 execuções, repetindo até somar 1 s por configuração (`src/experimentos.py`). Com 3
+repetições, o ruído do notebook (turbo/energia) chegava a 2,5× entre configurações com o mesmo número de iterações.

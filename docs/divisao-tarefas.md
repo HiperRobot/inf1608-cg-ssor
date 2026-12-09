@@ -1,31 +1,42 @@
 # Divisão de tarefas
 
-Proposta inicial: cada um assume uma frente, e todos revisam o relatório. Atualizem a coluna de
-status (`a fazer` / `em andamento` / `pronto` / `revisado`) e trabalhem em branches com pull request.
+As etapas de implementação, experimentos e a primeira versão do relatório foram feitas pelo Thiago.
+O Francisco e o Lucas ficam com a **revisão e correção**. Revisem pelo GitHub: abram uma *issue* para cada
+problema encontrado, ou uma branch com pull request para cada correção.
 
-## Etapas (em ordem de dependência)
+## Status das etapas
 
-| # | Etapa | Arquivo(s) | Responsável | Status |
-|---|-------|------------|-------------|--------|
-| 1 | Construir a matriz em CSR e validar simetria e colisões | `src/matriz_esparsa.py` | Thiago | pronto |
-| 2 | Multiplicação A·x e `b = A·xₑ` | `src/matriz_esparsa.py` | Thiago | pronto |
-| 3 | CG sem pré-condicionador e validação com n = 100 | `src/gradientes_conjugados.py` | _a definir_ | a fazer |
-| 4 | SSOR (`aplicar_ssor`) e teste com w = 1.0 | `src/precondicionador.py` | _a definir_ | a fazer |
-| 5 | Grade de experimentos, cronometragem e CSVs | `src/experimentos.py` | _a definir_ | a fazer |
-| 6 | Gráficos de resíduo/erro e tabelas | `src/graficos.py` | _a definir_ | a fazer |
-| 7 | Análise de memória (tabela densa × esparsa) | `src/matriz_esparsa.py`, relatório | _a definir_ | a fazer |
-| 8 | Relatório: redação, análise e conclusão | `docs/relatorio.md` | todos | a fazer |
+| # | Etapa | Arquivo(s) | Feito por | Revisor | Status |
+|---|-------|------------|-----------|---------|--------|
+| 1 | Matriz em CSR (simetria, colisões) | `src/matriz_esparsa.py` | Thiago | Francisco | aguardando revisão |
+| 2 | Produto A·x e `b = A·xₑ` | `src/matriz_esparsa.py` | Thiago | Francisco | aguardando revisão |
+| 3 | CG (com e sem pré-condicionador) | `src/gradientes_conjugados.py` | Thiago | Francisco | aguardando revisão |
+| 4 | SSOR (`aplicar_ssor`) | `src/precondicionador.py` | Thiago | Francisco | aguardando revisão |
+| 5 | Grade de experimentos e CSVs | `src/experimentos.py` | Thiago | Lucas | aguardando revisão |
+| 6 | Gráficos e tabelas | `src/graficos.py` | Thiago | Lucas | aguardando revisão |
+| 7 | Análise de memória e espectral | `src/matriz_esparsa.py`, `src/analise_espectral.py` | Thiago | Lucas | aguardando revisão |
+| 8 | Relatório | `docs/relatorio.md` | Thiago | Francisco e Lucas | aguardando revisão |
+| 9 | Exportar o relatório para PDF e entregar | `docs/relatorio.pdf` | a definir | — | a fazer |
 
-Sugestão de divisão:
+## Checklist do Francisco (parte numérica e seções 2, 3 e 5.1 do relatório)
 
-- **Thiago:** etapas 1, 2 e 5, além da integração.
-- **Francisco:** etapas 3 e 4 (núcleo numérico: CG + SSOR).
-- **Lucas:** etapas 6 e 7 (gráficos, tabelas e análise de memória).
-- **Todos:** relatório. Cada um escreve a seção da sua parte.
+- [ ] Rodar `pytest` (29 testes devem passar)
+- [ ] Conferir a construção da matriz contra o enunciado (colisões em i = 0, 1, 2) — `docs/decisoes-tecnicas.md` §1
+- [ ] Conferir o algoritmo do CG pré-condicionado e o critério de parada
+- [ ] Conferir as substituições para frente/para trás do SSOR (o teste compara com M denso)
+- [ ] Revisar a argumentação de que A é SPD e a explicação do efeito de w (§2 e §5.1)
+
+## Checklist do Lucas (experimentos e seções 4, 5.2 e 5.3 do relatório)
+
+- [ ] Rodar `python -m src.experimentos` e `python -m src.graficos` e conferir se os números batem (tempos variam com a máquina)
+- [ ] Revisar a legibilidade dos gráficos em `graficos/`
+- [ ] Conferir a tabela de memória e as contas de bytes (§5.3)
+- [ ] Conferir a análise de custo (§5.2): custo por iteração versus total, e teoria versus medido
+- [ ] Revisar o texto do relatório inteiro (clareza, português, numeração das tabelas)
 
 ## Combinados
 
-- Toda função nova vem com um teste em `tests/`. `pytest` precisa passar antes do merge.
+- `pytest` precisa passar antes do merge.
 - Decisões que afetam os resultados vão para `docs/decisoes-tecnicas.md`.
-- Os resultados finais (`resultados/` e `graficos/`) são gerados **numa única máquina**, para que os
-  tempos sejam comparáveis. A configuração dessa máquina (CPU, RAM, SO e versões) entra no relatório.
+- Os resultados finais (`resultados/` e `graficos/`) são gerados numa única máquina, a do Thiago, para que
+  os tempos sejam comparáveis. Quem rodar em outra máquina não deve commitar `resultados/` por cima.
