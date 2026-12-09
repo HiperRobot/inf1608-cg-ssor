@@ -13,7 +13,7 @@ tempo e memória para `n ∈ {100, 1000, 10000, 100000}`.
 
 | Integrante       | GitHub |
 |------------------|--------|
-| Thiago Pinto     | [@HiperRobot](https://github.com/HiperRobot) |
+| Thiago Henriques | [@HiperRobot](https://github.com/HiperRobot) |
 | Francisco Fleury | _a definir_ |
 | Lucas Erbisti    | _a definir_ |
 

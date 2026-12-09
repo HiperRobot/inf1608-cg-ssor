@@ -1,7 +1,7 @@
 # Relatório — Gradientes Conjugados com pré-condicionador SSOR em sistemas esparsos
 
 **INF1608 – Análise Numérica — PUC-Rio**
-Thiago Pinto · Francisco Fleury · Lucas Erbisti
+Thiago Henriques · Francisco Fleury · Lucas Erbisti
 
 > Rascunho. Cada seção indica o que precisa conter. Substituam os itens marcados com TODO.
 
