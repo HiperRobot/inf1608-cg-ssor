@@ -24,7 +24,7 @@ A divisão de tarefas e o status estão em [docs/divisao-tarefas.md](docs/divisa
 1. **Código-fonte** (`src/`): matriz esparsa, CG pré-condicionado, SSOR, experimentos e gráficos.
 2. **Dados experimentais** (`resultados/`): tabela-resumo e histórico por iteração de cada configuração.
 3. **Gráficos** (`graficos/`): norma do resíduo e norma do erro por iteração, comparando valores de `w`.
-4. **Relatório** (`docs/relatorio.md`, exportado para PDF no final): metodologia, resultados e as
+4. **Relatório**: [docs/relatorio.pdf](docs/relatorio.pdf) (fonte editável em `docs/relatorio.md`): metodologia, resultados e as
    três análises pedidas (pré-condicionamento, custo computacional e memória).
 
 ## Principais resultados
@@ -52,6 +52,7 @@ pytest                          # testes de validação
 python -m src.experimentos      # roda todas as configurações -> resultados/
 python -m src.graficos          # gera os gráficos e tabelas a partir de resultados/ -> graficos/
 python -m src.analise_espectral # espectro de M⁻¹A por w (explica o efeito de w) -> resultados/espectro.csv
+python tools/gerar_pdf.py       # docs/relatorio.md -> docs/relatorio.pdf (requer Chrome ou Edge)
 ```
 
 `numba` é opcional, mas recomendado: sem ele o código roda em Python puro e

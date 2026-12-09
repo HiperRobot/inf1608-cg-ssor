@@ -3,3 +3,4 @@ matplotlib>=3.8
 numba>=0.60
 pytest>=8.0
 scipy>=1.11  # usado apenas em src/analise_espectral.py
+markdown>=3.5  # usado apenas em tools/gerar_pdf.py

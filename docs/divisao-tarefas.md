@@ -16,7 +16,8 @@ problema encontrado, ou uma branch com pull request para cada correção.
 | 6 | Gráficos e tabelas | `src/graficos.py` | Thiago | Lucas | aguardando revisão |
 | 7 | Análise de memória e espectral | `src/matriz_esparsa.py`, `src/analise_espectral.py` | Thiago | Lucas | aguardando revisão |
 | 8 | Relatório | `docs/relatorio.md` | Thiago | Francisco e Lucas | aguardando revisão |
-| 9 | Exportar o relatório para PDF e entregar | `docs/relatorio.pdf` | a definir | — | a fazer |
+| 9 | Exportar o relatório para PDF | `docs/relatorio.pdf` (`python tools/gerar_pdf.py`) | Thiago | — | pronto (regerar após as revisões) |
+| 10 | Entregar ao professor | — | a definir | — | a fazer |
 
 ## Checklist do Francisco (parte numérica e seções 2, 3 e 5.1 do relatório)
 

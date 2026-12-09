@@ -1,6 +1,6 @@
 # Gradientes Conjugados com pré-condicionador SSOR em sistemas esparsos
 
-**INF1608 – Análise Numérica — PUC-Rio**
+**INF1608 – Análise Numérica — PUC-Rio**<br>
 Thiago Henriques · Francisco Fleury · Lucas Erbisti
 
 > Versão para revisão. Todos os números vêm de `resultados/` e todas as figuras de `graficos/`,
@@ -40,14 +40,14 @@ Com isso, `nnz(A) = 6n − 12` (verificado para todos os n testados).
 simétrica por construção e tem diagonal positiva. A dominância diagonal é estrita em todas as linhas
 menos a linha 0, onde |1| = 0.5 + 0.5. Uma matriz irredutível e fracamente diagonal dominante, com
 dominância estrita em pelo menos uma linha, é não singular (Gershgorin para matrizes irredutíveis).
-Somando simetria e diagonal positiva, ela é SPD. Numericamente, λ_min(A) ≈ 0,737 para todo n e
-λ_max(A) ≈ n, logo **κ(A) ≈ 1,36·n** (Tabela 6).
+Somando simetria e diagonal positiva, ela é SPD. Numericamente, λ<sub>min</sub>(A) ≈ 0,737 para todo n e
+λ<sub>max</sub>(A) ≈ n, logo **κ(A) ≈ 1,36·n** (Tabela 3).
 
 ### 2.2 Gradientes Conjugados pré-condicionado
 
 Para A SPD, o CG minimiza a norma-A do erro no subespaço de Krylov e satisfaz
 
-‖eₖ‖_A ≤ 2 · ((√κ − 1)/(√κ + 1))ᵏ · ‖e₀‖_A,
+‖eₖ‖<sub>A</sub> ≤ 2 · ((√κ − 1)/(√κ + 1))ᵏ · ‖e₀‖<sub>A</sub>,
 
 ou seja, o número de iterações para atingir uma tolerância ε cresce como O(√κ · log(1/ε)).
 Pré-condicionar significa resolver o sistema equivalente M⁻¹Ax = M⁻¹b, com M SPD, "parecida" com A
@@ -97,7 +97,9 @@ Em Python, uma lista de listas de tuplas custaria cerca de 116 bytes por não nu
 
 ```
 para i = 0 … n−1:
-    y[i] = Σ_{k = indptr[i]}^{indptr[i+1]−1} data[k] · x[indices[k]]
+    y[i] = 0
+    para k = indptr[i] … indptr[i+1]−1:
+        y[i] += data[k] · x[indices[k]]
 ```
 
 O custo é nnz multiplicações e somas, ou seja, O(n) para esta matriz.
@@ -136,7 +138,7 @@ lineares de vetores. Com M = I temos o CG sem pré-condicionador, usado como ref
 | estimativa inicial | x₀ = 0 |
 | critério de parada | resíduo relativo ‖rₖ‖₂ / ‖b‖₂ < tol, com rₖ da recorrência do CG |
 | tolerância | tol = 10⁻⁸ |
-| limite de iterações | k_max = 10 000 (nenhuma configuração chegou perto) |
+| limite de iterações | k<sub>max</sub> = 10 000 (nenhuma configuração chegou perto) |
 
 Cada configuração (n, w) roda duas vezes:
 1. **Execução cronometrada:** sem registrar histórico. Repetimos pelo menos 7 vezes, até somar 1 s, e
@@ -228,7 +230,7 @@ A análise espectral (`src/analise_espectral.py`, n = 100, 1000 e 2000) explica 
 
 **Tabela 3 — espectro de M⁻¹A (idêntico, até 4 casas, para n = 100, 1000 e 2000).**
 
-| w | λ_min | λ_max | κ(M⁻¹A) | autovalores com \|λ−1\| > 10⁻² |
+| w | λ<sub>min</sub> | λ<sub>max</sub> | κ(M⁻¹A) | autovalores com \|λ−1\| > 10⁻² |
 |---|---:|---:|---:|---:|
 | sem pré-cond. (κ(A)) | 0,737 | ≈ n | ≈ 1,36·n | — |
 | 1.0 | 0,810 | 1,000 | **1,23** | **7** |
@@ -236,25 +238,25 @@ A análise espectral (`src/analise_espectral.py`, n = 100, 1000 e 2000) explica 
 | 2.0 | 0,515 | 1,476 | 2,86 | 67 (n=100), 94 (n=1000 e 2000) |
 
 1. **κ(M⁻¹A) cresce monotonamente com w e não depende de n.** Pela identidade (1), com w = 1 a
-   diferença M − A é só L D⁻¹ U, cujos termos valem cerca de 0,25/a_jj e somem nas linhas de índice
+   diferença M − A é só L D⁻¹ U, cujos termos valem cerca de 0,25/a<sub>jj</sub> e somem nas linhas de índice
    alto, onde a diagonal i+1 é grande. Com w > 1 aparece o termo (w−1)(L+U), de tamanho 0,5(w−1) em
    **toda** a matriz, que afasta M de A. O w ótimo do SOR como método iterativo estacionário
-   (`w_opt = 2/(1+√(1−ρ_J²))`) não vale para o SSOR usado como pré-condicionador do CG, e para matrizes
+   (w<sub>opt</sub> = 2/(1+√(1−ρ<sub>J</sub>²))) não vale para o SSOR usado como pré-condicionador do CG, e para matrizes
    fortemente diagonal dominantes como esta o melhor é w ≈ 1.
 2. **Agrupamento dos autovalores.** Com w = 1, só 7 dos n autovalores de M⁻¹A ficam fora de
    [0,99; 1,01], para qualquer n. Os demais estão praticamente em 1. Como o CG "elimina" um grupo de
    autovalores por iteração, poucas iterações bastam. Com w = 2 são dezenas de autovalores espalhados.
 3. **Por que as iterações caem quando n cresce (com SSOR).** Nossa hipótese, coerente com os dados: os
    poucos autovalores fora do agrupamento estão ligados às primeiras linhas, onde a diagonal é pequena,
-   e o peso dessas componentes em b não cresce com n. Já ‖b‖₂ cresce como n^1,5. Como a tolerância é
+   e o peso dessas componentes em b não cresce com n. Já ‖b‖₂ cresce como n<sup>1,5</sup>. Como a tolerância é
    relativa a ‖b‖₂, as componentes difíceis ficam proporcionalmente menores e são aceitas mais cedo.
    Isso também explica o erro final maior em n grande, discutido logo abaixo.
 4. **Sem pré-condicionador**, κ(A) ≈ 1,36·n, e a teoria prevê iterações crescendo como √κ ∝ √n
    (fator √10 ≈ 3,2 a cada década). Observamos fatores 2,9, 2,8 e 2,6. A cota teórica
    (√κ/2)·ln(2/ε) ≈ 3500 iterações para n = 100000 é pessimista diante das 1139 observadas, como é comum.
 
-**Resíduo × erro.** O critério de parada controla o resíduo, não o erro. Vale ‖eₖ‖₂ ≤ ‖rₖ‖₂ / λ_min(A),
-com λ_min ≈ 0,737. Com ‖b‖₂ ≈ 1,8·10⁷ em n = 100000, o critério aceita ‖r‖₂ até 0,18, ou seja, erro
+**Resíduo × erro.** O critério de parada controla o resíduo, não o erro. Vale ‖eₖ‖₂ ≤ ‖rₖ‖₂ / λ<sub>min</sub>(A),
+com λ<sub>min</sub> ≈ 0,737. Com ‖b‖₂ ≈ 1,8·10⁷ em n = 100000, o critério aceita ‖r‖₂ até 0,18, ou seja, erro
 de até cerca de 0,25. Observamos erro final de 3·10⁻² com SSOR w = 1 (que para "assim que pode", em 2
 iterações) e 4·10⁻³ sem pré-condicionador. Por isso o erro final não é comparável entre configurações:
 quem converge em menos passos pode terminar mais perto do limite da tolerância. Se a precisão em x fosse
@@ -294,7 +296,7 @@ Isso dá **O(nnz) = O(n)**. As medições confirmam:
 
 | método | iterações k(n) | custo total teórico | crescimento observado de 10⁴ para 10⁵ |
 |---|---|---|---|
-| CG sem pré-condicionador | O(√κ) = O(√n) | **O(n^1,5)** | 24,7× (≈ 10^1,39) |
+| CG sem pré-condicionador | O(√κ) = O(√n) | **O(n<sup>1,5</sup>)** | 24,7× (≈ 10<sup>1,39</sup>) |
 | CG + SSOR (w = 1) | O(1) (2 a 5, caindo) | **O(n)** | 6,5× (as iterações caíram de 3 para 2) |
 
 O comportamento observado bate com o custo teórico. Para comparação, a Eliminação de Gauss densa em
@@ -338,7 +340,7 @@ memória, a densa já é impraticável em tempo: com n = 40 000, cada produto ma
   (w > 1) aumenta κ(M⁻¹A) de 1,23 para até 2,86 e dispersa os autovalores, o que aumenta o número de
   iterações. A intuição de que "w > 1 acelera" vale para o SOR estacionário em outras classes de matriz,
   mas não para esta matriz fortemente diagonal dominante usada como pré-condicionador do CG.
-- O custo por iteração é O(nnz) = O(n). O custo total é O(n^1,5) sem pré-condicionador e O(n) com
+- O custo por iteração é O(nnz) = O(n). O custo total é O(n<sup>1,5</sup>) sem pré-condicionador e O(n) com
   SSOR, e as medições confirmam essas previsões.
 - A representação esparsa usa 12 bytes por não nulo. Em n = 100000 isso dá 7,6 MB, contra 80 GB da
   densa (10 000× menos). Nesta máquina, a densa deixa de caber na memória por volta de n ≈ 40 000.
