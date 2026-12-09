@@ -1,6 +1,7 @@
 # Resumo do enunciado
 
-> Resumo da equipe. O PDF original do professor é a referência oficial e não está versionado aqui.
+> Resumo da equipe. A referência oficial é o PDF do professor: [enunciado-oficial.pdf](enunciado-oficial.pdf).
+> Em caso de divergência, vale o PDF.
 
 ## Problema
 

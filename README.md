@@ -7,6 +7,8 @@ Implementamos o método dos **Gradientes Conjugados (CG)** com pré-condicionado
 CSR, e avaliamos o efeito do parâmetro de relaxação `w ∈ [1.0, 2.0]` sobre iterações,
 tempo e memória para `n ∈ {100, 1000, 10000, 100000}`.
 
+📄 **Enunciado oficial:** [docs/enunciado-oficial.pdf](docs/enunciado-oficial.pdf) · resumo da equipe em [docs/enunciado.md](docs/enunciado.md)
+
 ## Equipe
 
 | Integrante       | GitHub |
@@ -59,6 +61,7 @@ python -m src.graficos          # gera os gráficos a partir de resultados/ -> g
 ├── resultados/                   # CSVs gerados pelos experimentos
 ├── graficos/                     # figuras geradas
 └── docs/
+    ├── enunciado-oficial.pdf     # enunciado do professor (referência oficial)
     ├── enunciado.md              # resumo do que o professor pede
     ├── decisoes-tecnicas.md      # escolhas de implementação e armadilhas encontradas
     ├── divisao-tarefas.md        # quem faz o quê
