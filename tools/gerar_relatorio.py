@@ -36,7 +36,7 @@ GRAFICOS = RAIZ / "graficos"
 AUTORES = [
     ("Thiago Henriques", "2211171"),
     ("Francisco Fleury", "XXXXXXX"),
-    ("Lucas Erbisti", "XXXXXXX"),
+    ("Lucas Erbisti", "2310102"),
 ]
 
 LARGURA_FIGURA = Cm(14.4)
