@@ -34,7 +34,7 @@ GRAFICOS = RAIZ / "graficos"
 
 # Preencher com as matrículas antes da entrega.
 AUTORES = [
-    ("Thiago Henriques", "XXXXXXX"),
+    ("Thiago Henriques", "2211171"),
     ("Francisco Fleury", "XXXXXXX"),
     ("Lucas Erbisti", "XXXXXXX"),
 ]
