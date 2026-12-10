@@ -24,8 +24,12 @@ A divisão de tarefas e o status estão em [docs/divisao-tarefas.md](docs/divisa
 1. **Código-fonte** (`src/`): matriz esparsa, CG pré-condicionado, SSOR, experimentos e gráficos.
 2. **Dados experimentais** (`resultados/`): tabela-resumo e histórico por iteração de cada configuração.
 3. **Gráficos** (`graficos/`): norma do resíduo e norma do erro por iteração, comparando valores de `w`.
-4. **Relatório**: [docs/relatorio.pdf](docs/relatorio.pdf) (fonte editável em `docs/relatorio.md`): metodologia, resultados e as
-   três análises pedidas (pré-condicionamento, custo computacional e memória).
+4. **Relatório** no template do curso (4–6 páginas): [docs/relatorio_INF1608.pdf](docs/relatorio_INF1608.pdf)
+   (gerado por `tools/gerar_relatorio.py` a partir de [docs/template/](docs/template/)). Uma versão estendida,
+   sem limite de páginas e **não entregue**, está em [docs/relatorio_estendido.md](docs/relatorio_estendido.md).
+
+**Entrega no EAD:** um único `.zip` com o relatório em PDF e o código, gerado por `python tools/gerar_entrega.py`
+(→ `entrega/INF1608_Projeto_CG_SSOR.zip`).
 
 ## Principais resultados
 
@@ -52,7 +56,8 @@ pytest                          # testes de validação
 python -m src.experimentos      # roda todas as configurações -> resultados/
 python -m src.graficos          # gera os gráficos e tabelas a partir de resultados/ -> graficos/
 python -m src.analise_espectral # espectro de M⁻¹A por w (explica o efeito de w) -> resultados/espectro.csv
-python tools/gerar_pdf.py       # docs/relatorio.md -> docs/relatorio.pdf (requer Chrome ou Edge)
+python tools/gerar_relatorio.py # relatório no template -> docs/relatorio_INF1608.docx/.pdf (PDF via Word)
+python tools/gerar_entrega.py   # zip de entrega (PDF + código) -> entrega/
 ```
 
 `numba` é opcional, mas recomendado: sem ele o código roda em Python puro e
@@ -75,12 +80,15 @@ python tools/gerar_pdf.py       # docs/relatorio.md -> docs/relatorio.pdf (reque
 ├── tests/                        # validação de cada etapa (rodar com pytest)
 ├── resultados/                   # CSVs gerados pelos experimentos
 ├── graficos/                     # figuras geradas
+├── tools/                        # geração do relatório no template e do zip de entrega
 └── docs/
     ├── enunciado-oficial.pdf     # enunciado do professor (referência oficial)
     ├── enunciado.md              # resumo do que o professor pede
     ├── decisoes-tecnicas.md      # escolhas de implementação e armadilhas encontradas
     ├── divisao-tarefas.md        # quem faz o quê
-    └── relatorio.md              # rascunho do relatório final
+    ├── template/                 # template do relatório fornecido pelo professor
+    ├── relatorio_INF1608.docx/.pdf  # relatório entregue (gerado)
+    └── relatorio_estendido.md    # versão longa, de apoio (não entregue)
 ```
 
 ## Parâmetros fixos dos experimentos

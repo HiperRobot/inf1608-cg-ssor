@@ -3,7 +3,8 @@
 **INF1608 – Análise Numérica — PUC-Rio**<br>
 Thiago Henriques · Francisco Fleury · Lucas Erbisti
 
-> Versão para revisão. Todos os números vêm de `resultados/` e todas as figuras de `graficos/`,
+> **Versão estendida, de apoio — não é o relatório entregue.** O relatório oficial, no template do curso, é
+> `docs/relatorio_INF1608.pdf` (gerado por `tools/gerar_relatorio.py`). Todos os números vêm de `resultados/` e todas as figuras de `graficos/`,
 > gerados por `python -m src.experimentos`, `python -m src.graficos` e `python -m src.analise_espectral`.
 
 ## 1. Introdução

@@ -30,6 +30,12 @@ class MatrizCSR:
     def nnz(self) -> int:
         return int(self.data.size)
 
+    def elemento(self, i: int, j: int) -> float:
+        """A(i,j) por busca binária na linha i (as colunas estão ordenadas). O(log nnz_linha)."""
+        ini, fim = self.indptr[i], self.indptr[i + 1]
+        k = ini + np.searchsorted(self.indices[ini:fim], j)
+        return float(self.data[k]) if k < fim and self.indices[k] == j else 0.0
+
     def multiplicar(self, x: np.ndarray) -> np.ndarray:
         """Retorna A·x percorrendo apenas os não nulos (O(nnz))."""
         y = np.empty(self.n, dtype=np.float64)

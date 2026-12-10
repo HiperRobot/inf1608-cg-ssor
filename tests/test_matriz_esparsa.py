@@ -71,3 +71,12 @@ def test_memoria():
     mem = memoria_esparsa_bytes(A)
     assert mem["total"] == 12 * A.nnz + 4 * (A.n + 1)
     assert memoria_densa_bytes(100_000) == 80_000_000_000
+
+
+def test_elemento_por_busca_binaria():
+    n = 40
+    A = construir_matriz(n)
+    densa = matriz_densa_referencia(n)
+    for i in range(n):
+        for j in range(n):
+            assert A.elemento(i, j) == densa[i, j]

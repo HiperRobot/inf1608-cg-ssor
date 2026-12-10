@@ -15,9 +15,9 @@ problema encontrado, ou uma branch com pull request para cada correção.
 | 5 | Grade de experimentos e CSVs | `src/experimentos.py` | Thiago | Lucas | aguardando revisão |
 | 6 | Gráficos e tabelas | `src/graficos.py` | Thiago | Lucas | aguardando revisão |
 | 7 | Análise de memória e espectral | `src/matriz_esparsa.py`, `src/analise_espectral.py` | Thiago | Lucas | aguardando revisão |
-| 8 | Relatório | `docs/relatorio.md` | Thiago | Francisco e Lucas | aguardando revisão |
-| 9 | Exportar o relatório para PDF | `docs/relatorio.pdf` (`python tools/gerar_pdf.py`) | Thiago | — | pronto (regerar após as revisões) |
-| 10 | Entregar ao professor | — | a definir | — | a fazer |
+| 8 | Relatório no template do curso (4–6 págs.) | `tools/gerar_relatorio.py` → `docs/relatorio_INF1608.pdf` | Thiago | Francisco e Lucas | aguardando revisão |
+| 9 | Zip de entrega (PDF + código) | `python tools/gerar_entrega.py` | Thiago | — | pronto (regerar após as revisões) |
+| 10 | Preencher as matrículas e entregar no EAD | `AUTORES` em `tools/gerar_relatorio.py` | a definir | — | a fazer |
 
 ## Checklist do Francisco (parte numérica e seções 2, 3 e 5.1 do relatório)
 
@@ -34,6 +34,12 @@ problema encontrado, ou uma branch com pull request para cada correção.
 - [ ] Conferir a tabela de memória e as contas de bytes (§5.3)
 - [ ] Conferir a análise de custo (§5.2): custo por iteração versus total, e teoria versus medido
 - [ ] Revisar o texto do relatório inteiro (clareza, português, numeração das tabelas)
+
+## Como revisar o relatório
+
+O PDF entregue é `docs/relatorio_INF1608.pdf`. O texto fica nas constantes do início de `tools/gerar_relatorio.py`.
+Para sugerir mudanças, abram uma *issue* ou comentem uma cópia do `.docx`; quem aplicar edita o texto no script e roda
+`python tools/gerar_relatorio.py`, que regera o .docx e o PDF e avisa se passar de 6 páginas.
 
 ## Combinados
 

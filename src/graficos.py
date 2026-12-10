@@ -9,6 +9,7 @@ Figuras:
 - iteracoes_vs_w.png         iterações até convergir × w, uma curva por n
 - custo_vs_n.png             custo por operação e tempo total × n (log-log), com referência O(n)
 - memoria_vs_n.png           bytes esparsa × densa × n, com a RAM da máquina
+- relatorio_convergencia.png / relatorio_comparacao.png / relatorio_custo.png  versões compactas para o relatório (template)
 
 Cores: w é ordenado, então usa uma rampa sequencial de um só tom (azul claro → escuro).
 O CG sem pré-condicionador é a referência neutra (cinza, tracejado).
@@ -155,10 +156,10 @@ def fig_iteracoes_vs_w(resumo):
     plt.close(fig)
 
 
-def fig_custo_vs_n(resumo):
+def fig_custo_vs_n(resumo, nome="custo_vs_n.png", figsize=(9.5, 3.8), fonte_legenda=7.5):
     custo = ler_csv("custo_operacoes.csv")
     ns = np.array([int(c["n"]) for c in custo], dtype=float)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.5, 3.8))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=figsize)
 
     for campo, rotulo, cor in [("tempo_ssor_s", "aplicar SSOR (M⁻¹r)", LARANJA),
                                ("tempo_matvec_s", "produto A·x", AZUL),
@@ -169,7 +170,7 @@ def fig_custo_vs_n(resumo):
     ax1.set_title("Custo de uma operação")
     ax1.set_xlabel("n")
     ax1.set_ylabel("tempo (s)")
-    ax1.legend(fontsize=7.5)
+    ax1.legend(fontsize=fonte_legenda, frameon=True, facecolor="white", edgecolor="none", framealpha=0.9)
 
     def tempos(w):
         linhas = sorted((int(r["n"]), float(r["tempo_s"])) for r in resumo
@@ -183,12 +184,68 @@ def fig_custo_vs_n(resumo):
         ax2.loglog(n_, t_, marker="o", markersize=4, color=cor, linestyle=estilo, label=rotulo)
     t_ref = [float(r["tempo_s"]) for r in resumo if r["w"] and float(r["w"]) == 1.0 and int(r["n"]) == int(ns[-1])][0]
     ax2.loglog(ns, t_ref * ns / ns[-1], color=TEXTO_SEC, linestyle=":", linewidth=1, label="referência O(n)")
+    t_cg = [float(r["tempo_s"]) for r in resumo if r["w"] == "" and int(r["n"]) == int(ns[-1])][0]
+    ax2.loglog(ns, t_cg * (ns / ns[-1]) ** 1.5, color=TEXTO_SEC, linestyle="-.", linewidth=1,
+               label=r"referência O(n$^{1,5}$)")
     ax2.set_title("Tempo total até convergir")
     ax2.set_xlabel("n")
     ax2.set_ylabel("tempo (s)")
-    ax2.legend(fontsize=7.5)
+    ax2.legend(fontsize=fonte_legenda, frameon=True, facecolor="white", edgecolor="none", framealpha=0.9)
     fig.tight_layout()
-    fig.savefig(GRAFICOS / "custo_vs_n.png")
+    fig.savefig(GRAFICOS / nome)
+    plt.close(fig)
+
+
+def fig_relatorio_convergencia(resumo, hist, tol):
+    """Resíduo (linha de cima) e erro (linha de baixo) × k, um painel por n: versão compacta p/ o relatório."""
+    ns = sorted({int(r["n"]) for r in resumo})
+    ws = sorted({float(r["w"]) for r in resumo if r["w"]})
+    fig, eixos = plt.subplots(2, len(ns), figsize=(5.9, 3.7))
+    for col, n in enumerate(ns):
+        for lin, (campo, ylabel) in enumerate([("res", "‖b − A xₖ‖₂"), ("err", "‖xₖ − xₑ‖₂")]):
+            ax = eixos[lin, col]
+            for w in ws:
+                d = hist[(n, w)]
+                ax.semilogy(d["k"], d[campo], marker="o", markersize=1.6, linewidth=0.9, color=cor_w(w, ws))
+            if campo == "res":
+                ax.axhline(tol * norma_b(hist, n), color=REFERENCIA, linestyle=":", linewidth=0.9)
+                ax.set_title(f"n = {n:,}".replace(",", "."))
+            else:
+                ax.set_xlabel("iteração k")
+            if col == 0:
+                ax.set_ylabel(ylabel)
+            ax.xaxis.get_major_locator().set_params(integer=True)
+    sm = plt.cm.ScalarMappable(cmap=RAMPA, norm=plt.Normalize(min(ws), max(ws)))
+    fig.tight_layout(rect=(0, 0, 0.91, 1), w_pad=0.4, h_pad=0.6)
+    cax = fig.add_axes((0.925, 0.18, 0.015, 0.64))
+    cb = fig.colorbar(sm, cax=cax, ticks=[1.0, 1.2, 1.4, 1.6, 1.8, 2.0])
+    cb.set_label("w (SSOR)")
+    cb.outline.set_visible(False)
+    fig.savefig(GRAFICOS / "relatorio_convergencia.png")
+    plt.close(fig)
+
+
+def fig_relatorio_comparacao(resumo, hist, tol):
+    """Resíduo × k (log-log) do CG sem pré-condicionador e do SSOR com w = 1,0 e 2,0: versão compacta."""
+    ns = sorted({int(r["n"]) for r in resumo})
+    fig, eixos = plt.subplots(1, len(ns), figsize=(5.9, 1.95))
+    series = [(None, "CG sem pré-condicionador", REFERENCIA, "--"),
+              (1.0, "SSOR w = 1,0", AZUL, "-"),
+              (2.0, "SSOR w = 2,0", LARANJA, "-")]
+    for col, (ax, n) in enumerate(zip(eixos, ns)):
+        for w, rotulo, cor, estilo in series:
+            d = hist[(n, w)]
+            ax.loglog(np.array(d["k"]) + 1, d["res"], color=cor, linestyle=estilo, label=rotulo,
+                      marker=None if w is None else "o", markersize=1.8, linewidth=1)
+        ax.axhline(tol * norma_b(hist, n), color=REFERENCIA, linestyle=":", linewidth=0.8)
+        ax.set_title(f"n = {n:,}".replace(",", "."))
+        ax.set_xlabel("k + 1")
+        if col == 0:
+            ax.set_ylabel("‖b − A xₖ‖₂")
+    handles, labels = eixos[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.07))
+    fig.tight_layout(w_pad=0.4)
+    fig.savefig(GRAFICOS / "relatorio_comparacao.png")
     plt.close(fig)
 
 
@@ -280,6 +337,12 @@ def main():
     fig_custo_vs_n(resumo)
     fig_memoria(ram)
     tabelas(resumo, ram)
+
+    # Versões compactas para o relatório no template do curso (largura útil ~14,6 cm, fonte menor).
+    with plt.rc_context({"font.size": 7, "axes.titlesize": 7.5, "lines.linewidth": 1.2}):
+        fig_relatorio_convergencia(resumo, hist, tol)
+        fig_relatorio_comparacao(resumo, hist, tol)
+        fig_custo_vs_n(resumo, nome="relatorio_custo.png", figsize=(5.9, 2.4), fonte_legenda=5.8)
     print(f"Gráficos em {GRAFICOS} e tabelas em {RESULTADOS / 'tabelas.md'}")
 
 

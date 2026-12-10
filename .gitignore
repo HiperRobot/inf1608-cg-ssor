@@ -12,3 +12,7 @@ Thumbs.db
 # resultados intermediários; os finais são versionados de propósito
 resultados/rascunho/
 graficos/rascunho/
+
+# zip de entrega gerado por tools/gerar_entrega.py
+entrega/
+~$*.docx
